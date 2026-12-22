@@ -1,0 +1,343 @@
+.rc-status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.rc-toast {
+  font-size: var(--fs-sm);
+  color: var(--success-text);
+}
+
+.rc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.rc-dim {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+/* 提醒基于哪份数据，写在明面上——不然用户没法判断提醒全不全 */
+.rc-source {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin: calc(var(--sp-3) * -1) 0 var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.rc-source-label {
+  color: var(--text-faint);
+}
+
+.rc-overdue {
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.rc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------ 概览 */
+
+.rc-overview {
+  display: grid;
+  /* 四张卡：窄了两列、宽了四列，每行都满 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+@media (min-width: 1000px) {
+  .rc-overview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rc-stat {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.rc-stat.is-danger {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.rc-stat-value {
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rc-stat.is-danger .rc-stat-value {
+  color: var(--danger-text);
+}
+
+.rc-stat-label {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+/* ------------------------------------------------------------ 漏掉的提醒 */
+
+/* 这一块是整页最该被看到的东西：漏掉的提醒如果不显眼，等于没提醒 */
+.rc-missed {
+  border: 1px solid #f0c9c5;
+  border-radius: var(--r-lg);
+  background: var(--danger-soft);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.rc-missed-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.rc-missed-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.rc-missed-head .hf-hint {
+  flex: 1;
+  min-width: 200px;
+  color: var(--danger-text);
+  opacity: 0.85;
+}
+
+.rc-missed-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.rc-missed-item {
+  background: #fff;
+  border: 1px solid #f0c9c5;
+  border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rc-missed-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.rc-missed-title-text {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  flex: 1;
+  min-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-missed-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+/* 清单里漏掉的行也整行染一下，扫一眼就能找到 */
+.rc-row-missed td {
+  background: var(--danger-soft) !important;
+}
+
+.rc-ops {
+  display: inline-flex;
+  gap: var(--sp-1);
+}
+
+/* ------------------------------------------------------------ 规则 */
+
+.rc-rule {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.rc-rule.is-off {
+  opacity: 0.6;
+}
+
+.rc-rule-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.rc-rule-enable {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rc-rule-head input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.rc-rule-name {
+  flex: 1;
+  min-width: 160px;
+  max-width: 320px;
+}
+
+.rc-rule-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.rc-rule-label {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+  flex-shrink: 0;
+  min-width: 96px;
+}
+
+.rc-rule-value {
+  font-size: var(--fs-sm);
+  color: var(--text);
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.rc-advances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.rc-adv {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  padding: 1px 6px;
+  border-radius: var(--r-sm);
+}
+
+.rc-adv:hover {
+  background: var(--surface-hover);
+}
+
+.rc-adv.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-active);
+}
+
+.rc-adv input {
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+
+.rc-rule-conds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  border-top: 1px dashed var(--border);
+  padding-top: var(--sp-3);
+}
+
+.rc-combinator,
+.rc-repeat {
+  width: 160px;
+  height: 28px;
+  font-size: var(--fs-sm);
+}
+
+/* ------------------------------------------------------------ 设置 */
+
+.rc-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.rc-card-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.rc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.rc-check input {
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.rc-check-label {
+  color: var(--text);
+}
+
+.rc-times {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.rc-time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.rc-time-input {
+  width: 110px;
+  height: 30px;
+}

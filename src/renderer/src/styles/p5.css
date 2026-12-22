@@ -1,0 +1,1266 @@
+/* =========================================================================
+   女神异闻录5 风格
+   -------------------------------------------------------------------------
+   用法：给页面的根元素加一个 `p5` 类（`<div className="page p5">`）。
+   不懂的页面完全不受影响，想整体退回删类名即可，不必逐条删样式。
+
+   几条刻意的取舍：
+   - **不动窗口形状**。透明异形窗口最吃 GPU，而办公电脑因为 GPU 崩溃闪退过
+     （见 src/main/index.ts 里 in-process-gpu 的教训）。异形感全部靠页面内部
+     的 CSS 做，窗口本身仍是矩形。
+   - **颜色只用三种**：正红 #e60012、纯黑 #0b0b0b、纸白，外加一点警告黄。
+     P5 的味道来自高对比和硬边，不是靠颜色多。
+   - **不用圆角、不用模糊阴影**。P5 是印刷品/贴纸的质感：直角、2~3px 黑边、
+     不带模糊的硬偏移投影。全局的 --r-* 在这套里一律压回 0。
+   - 斜切角度统一走 --p5-skew，整体才像一套东西而不是各斜各的。
+   ========================================================================= */
+
+/* 颜色和斜切角度在 p5-tokens.css 里（主界面和提醒弹窗共用那一份），
+   这个文件只管选择器。变量挂在 .p5 上，任何子树都能用 */
+
+/* 底纹只铺在内容页上，不铺到导航和标题栏——它们本来就是实心黑 */
+.p5.page {
+  /* 铺满内容区高度：内容短的时候底纹只铺一小块、下面突然变白，看着像没画完 */
+  min-height: 100%;
+
+  /* 底纹：极淡的斜条纹 + 半调网点。第一版调重了整页发脏，现在是三十分之一。
+     底纹是衬纸，不是主角 */
+  background-color: #f5f5f7;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(230, 0, 18, 0.028) 0 2px, transparent 2px 12px),
+    radial-gradient(rgba(11, 11, 11, 0.05) 1px, transparent 1.3px);
+  background-size: auto, 9px 9px;
+}
+
+/* ---------------------------------------------------------------- 标题栏 */
+
+/* 整条做成实心黑，底下压一条正红——这是窗口的"上边框" */
+.p5 .titlebar {
+  background: var(--p5-ink);
+  border-bottom: 3px solid var(--p5-red);
+}
+
+.p5 .titlebar-app {
+  color: var(--p5-paper);
+  font-weight: 900;
+  font-size: var(--fs-md);
+  letter-spacing: 3px;
+}
+
+/* 程序名前面一个小红方块，和页面标题的黑底红投影呼应 */
+.p5 .titlebar-app::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 9px;
+  background: var(--p5-red);
+  transform: skewX(var(--p5-skew));
+}
+
+/* 窗口按钮：平时是黑底浅字，悬停整个翻成白底黑字（硬反转，P5 的做法） */
+.p5 .win-btn {
+  color: #e8e8ea;
+}
+
+.p5 .win-btn:hover {
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+}
+
+.p5 .win-btn:active {
+  background: #cfcfd4;
+  color: var(--p5-ink);
+}
+
+/* 关闭键单独用红的，免得和普通按钮的"翻白"混在一起、误点 */
+.p5 .win-btn-close:hover {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .win-btn-close:active {
+  background: var(--p5-red-deep);
+  color: var(--p5-paper);
+}
+
+/* ---------------------------------------------------------------- 左侧导航 */
+
+/* 导航做成一块实心黑，右边压一条正红——这是窗口的"左边框" */
+.p5 .sidenav {
+  background: var(--p5-ink);
+  border-right: 3px solid var(--p5-red);
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+}
+
+.p5 .sidenav-list {
+  gap: 6px;
+}
+
+/* 每一项都斜过来。留一档透明边框占位，这样选中时加边框不会把文字挤动 */
+.p5 .sidenav-item {
+  border: 2px solid transparent;
+  border-radius: 0;
+  color: #d5d5d9;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transform: skewX(var(--p5-skew));
+}
+
+.p5 .sidenav-item:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--p5-paper);
+}
+
+/* 选中态：红底白字，右边稍微探出去一点——
+   P5 的菜单选中项就是"从菜单里戳出来的"那一块 */
+.p5 .sidenav-item.is-active {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+  border-color: var(--p5-paper);
+  font-weight: 900;
+  margin-right: -9px;
+}
+
+.p5 .sidenav-item.is-active:hover {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .sidenav-foot {
+  border-top: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.p5 .sidenav-version {
+  color: #85858b;
+  letter-spacing: 1.5px;
+}
+
+
+/* ---------------------------------------------------------------- 页头 */
+
+/* 黑底白字 + 红色硬投影，整体斜过来。P5 的标题就是"印歪了的海报" */
+.p5 .page-title {
+  display: inline-block;
+  padding: 4px 22px 7px 12px;
+  color: var(--p5-paper);
+  background: var(--p5-ink);
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: 3px;
+  transform: skewX(var(--p5-skew));
+  box-shadow: 7px 7px 0 var(--p5-red);
+}
+
+.p5 .page-desc {
+  color: var(--p5-ink);
+  font-weight: 500;
+}
+
+/* 标题下面压一条黑红斜纹带，是这套里最有辨识度的一笔 */
+.p5 .page-head::after {
+  content: '';
+  display: block;
+  height: 9px;
+  margin-top: var(--sp-4);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--p5-ink) 0 12px,
+    var(--p5-red) 12px 24px
+  );
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+
+.p5 .btn {
+  border: var(--p5-line);
+  border-radius: 0;
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  height: auto;
+  transform: skewX(var(--p5-skew));
+  box-shadow: var(--p5-hard);
+  /* 只过渡 transform：颜色和投影是**瞬间**切的（P5 没有渐变过渡那回事），
+     而且动投影要重绘，办公电脑上不划算 */
+  transition: transform var(--p5-snap) var(--p5-ease-hard);
+}
+
+.p5 .btn:hover:not(:disabled) {
+  background: var(--p5-yellow);
+}
+
+/* 按下去就"陷进去"：位移和投影同时收掉，才像真的按到了 */
+.p5 .btn:active:not(:disabled) {
+  transform: skewX(var(--p5-skew)) translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--p5-ink);
+}
+
+.p5 .btn:disabled {
+  opacity: 0.45;
+  box-shadow: 3px 3px 0 #9a9aa0;
+  cursor: not-allowed;
+}
+
+.p5 .btn-primary {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .btn-primary:hover:not(:disabled) {
+  background: var(--p5-red-deep);
+}
+
+.p5 .btn-sm {
+  padding: 3px 10px;
+  box-shadow: 3px 3px 0 var(--p5-ink);
+}
+
+/* ---------------------------------------------------------------- 标签 */
+
+.p5 .tag {
+  height: 23px;
+  border: var(--p5-line);
+  border-radius: 0;
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+  font-weight: 700;
+  transform: skewX(var(--p5-skew));
+  box-shadow: 2px 2px 0 var(--p5-ink);
+}
+
+.p5 .tag-accent {
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+}
+
+.p5 .tag-success {
+  background: var(--p5-yellow);
+  color: var(--p5-ink);
+}
+
+.p5 .tag-warn,
+.p5 .tag-danger {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .tag-neutral {
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+}
+
+/* ---------------------------------------------------------------- 页签 */
+
+.p5 .tabs {
+  border-bottom: none;
+  gap: var(--sp-2);
+}
+
+.p5 .tab {
+  border: var(--p5-line);
+  border-radius: 0;
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+  transform: skewX(var(--p5-skew));
+  box-shadow: 3px 3px 0 var(--p5-ink);
+  padding: 5px 14px;
+}
+
+.p5 .tab.is-active {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+  border-color: var(--p5-ink);
+}
+
+.p5 .tab .tab-hint,
+.p5 .tab.is-active .tab-hint {
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+/* 一张张白纸贴在墙上：黑边 + 硬投影，直角 */
+.p5 .card,
+.p5 .se-card,
+.p5 .kh-card,
+.p5 .settings-panel,
+.p5 .scheme-card {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .card-title,
+.p5 .se-card-title,
+.p5 .kh-card-title {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* 卡片本身有粗边了，里面的分区就不再描边，靠间距分 */
+.p5 .card-body,
+.p5 .card-body-flush {
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- 空态 */
+
+.p5 .empty-state {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .empty-state .empty-title {
+  color: var(--p5-ink);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.p5 .empty-state .empty-hint {
+  color: #4a4a4a;
+  line-height: 1.9;
+}
+
+.p5 .empty-state .empty-hint strong {
+  color: var(--p5-red);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- 表单 */
+
+.p5 .field-label {
+  color: var(--p5-ink);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.p5 .field-hint {
+  color: #5c5c62;
+}
+
+/* 输入框：白底黑框直角。聚焦时换成红框，是这套里唯一的"焦点色" */
+.p5 .input,
+.p5 .select,
+.p5 input[type='text'],
+.p5 input[type='number'],
+.p5 select {
+  border: var(--p5-line);
+  border-radius: 0;
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+}
+
+.p5 .input:focus,
+.p5 .select:focus,
+.p5 input[type='text']:focus,
+.p5 input[type='number']:focus,
+.p5 select:focus {
+  outline: none;
+  border-color: var(--p5-red);
+  box-shadow: 3px 3px 0 var(--p5-red);
+}
+
+.p5 input[type='checkbox'],
+.p5 input[type='radio'] {
+  accent-color: var(--p5-red);
+}
+
+/* ---------------------------------------------------------------- 标签项 */
+
+.p5 .chip {
+  border: var(--p5-line);
+  border-radius: 0;
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--p5-ink);
+}
+
+.p5 .chips .chip {
+  height: 24px;
+  padding: 0 var(--sp-1) 0 8px;
+}
+
+.p5 .chips.is-muted .chip {
+  background: #ececed;
+  color: #55555a;
+  box-shadow: 2px 2px 0 #9a9aa0;
+}
+
+.p5 .chip-remove {
+  border-radius: 0;
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- 表格 */
+
+.p5 .dtable,
+.p5 .hf-sheets {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .dtable-table th,
+.p5 .hf-sheets th {
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: none;
+}
+
+.p5 .dtable-table tbody tr:hover td {
+  background: #fff6d6;
+}
+
+/* 页脚是翻页条，做成一条黑带 */
+.p5 .dtable-foot {
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+  border-top: none;
+}
+
+.p5 .dtable-foot .btn {
+  box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.55);
+}
+
+.p5 .dtable-count,
+.p5 .dtable-foot .select {
+  color: var(--p5-paper);
+}
+
+/* 页脚是黑带，原始样式里 <b> 是深色的，在带上看不见 */
+.p5 .dtable-count b {
+  color: var(--p5-yellow);
+}
+
+/* ---------------------------------------------------------------- 表格式明细表（设置中心） */
+
+.p5 .kv-table th {
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: none;
+}
+
+.p5 .kv-table td {
+  border-bottom: var(--p5-line);
+}
+
+/* ---------------------------------------------------------------- 向导 */
+
+/* 步骤条：每个数字做成一块黑方块，当前步是红的，做完的打勾变黄 */
+.p5 .wizard-panel {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .wizard-instruction {
+  background: var(--p5-yellow);
+  color: var(--p5-ink);
+  font-weight: 600;
+  border-bottom: var(--p5-line);
+  border-radius: 0;
+}
+
+.p5 .wizard-step-title {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.p5 .wizard-step-brief {
+  color: #5c5c62;
+}
+
+.p5 .wizard-dot {
+  border: var(--p5-line);
+  border-radius: 0;
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+  font-weight: 900;
+  transform: skewX(var(--p5-skew));
+}
+
+.p5 .wizard-step.is-done .wizard-dot {
+  background: var(--p5-yellow);
+  color: var(--p5-ink);
+}
+
+.p5 .wizard-step.is-active .wizard-dot {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+  box-shadow: 3px 3px 0 var(--p5-ink);
+}
+
+.p5 .wizard-step.is-active .wizard-step-title {
+  color: var(--p5-red);
+}
+
+.p5 .wizard-arrow {
+  background: var(--p5-ink);
+}
+
+.p5 .wizard-footer {
+  border-top: var(--p5-line);
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- 各页特有的面板 */
+
+/* 隐患筛选 */
+.p5 .hf-section,
+.p5 .hf-saved {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .hf-section-title {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.p5 .hf-note,
+.p5 .hf-hint-block,
+.p5 .hf-warn {
+  border-radius: 0;
+  border-left: 4px solid var(--p5-ink);
+}
+
+.p5 .hf-error {
+  border-radius: 0;
+  border: var(--p5-line);
+  border-left: 6px solid var(--p5-red);
+}
+
+.p5 .hf-result {
+  border-radius: 0;
+}
+
+/* 浮层（选列面板） */
+.p5 .hf-colpick-panel {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+/* 统计表生成 */
+.p5 .se-tag {
+  border: var(--p5-line);
+  border-radius: 0;
+  font-weight: 700;
+  transform: skewX(var(--p5-skew));
+}
+
+.p5 .se-tag-accent {
+  background: var(--p5-yellow);
+  color: var(--p5-ink);
+}
+
+.p5 .se-tag-bad {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .se-error,
+.p5 .se-ok,
+.p5 .kh-error,
+.p5 .kh-ok,
+.p5 .kh-note,
+.p5 .kh-ask {
+  border-radius: 0;
+  border: var(--p5-line);
+}
+
+.p5 .se-error,
+.p5 .kh-error {
+  border-left: 6px solid var(--p5-red);
+}
+
+.p5 .se-ok,
+.p5 .kh-ok {
+  border-left: 6px solid var(--p5-yellow);
+}
+
+.p5 .se-note,
+.p5 .kh-note,
+.p5 .kh-ask {
+  border-left: 6px solid var(--p5-red);
+}
+
+.p5 .se-preview {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .se-mini {
+  border: var(--p5-line);
+  border-radius: 0;
+}
+
+.p5 .se-mini.is-on {
+  background: var(--p5-yellow);
+  border-color: var(--p5-ink);
+}
+
+.p5 .se-summary {
+  border-radius: 0;
+  border-left: 6px solid var(--p5-ink);
+}
+
+/* 重点隐患 PPT：统计卡做成歪贴纸，右上角一个红三角 */
+.p5 .kh-stat {
+  position: relative;
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+  overflow: hidden;
+}
+
+.p5 .kh-stat-row .kh-stat:nth-child(odd) {
+  --p5-tilt: -1.1deg;
+}
+
+.p5 .kh-stat-row .kh-stat:nth-child(even) {
+  --p5-tilt: 0.9deg;
+}
+
+.p5 .kh-stat::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--p5-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.p5 .kh-stat-num {
+  color: var(--p5-red);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* 这个数不达标，整块翻成红底 */
+.p5 .kh-stat-num.is-warn {
+  color: var(--p5-red);
+}
+
+.p5 .kh-stat-label {
+  color: var(--p5-ink);
+  font-weight: 600;
+}
+
+.p5 .kh-tag {
+  border: var(--p5-line);
+  border-radius: 0;
+  font-weight: 700;
+  transform: skewX(var(--p5-skew));
+}
+
+.p5 .kh-tag-accent {
+  background: var(--p5-yellow);
+  color: var(--p5-ink);
+}
+
+.p5 .kh-tag-bad {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .kh-slide-table {
+  border: var(--p5-line);
+}
+
+.p5 .kh-slide-table th {
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+}
+
+.p5 .kh-report li {
+  border-radius: 0;
+  border-left: 4px solid var(--p5-red);
+}
+
+.p5 .kh-dept-list li {
+  border-radius: 0;
+  border-left: 4px solid var(--p5-ink);
+}
+
+/* 设置中心 */
+.p5 .settings-intro {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .settings-toolbar {
+  border-radius: 0;
+}
+
+.p5 .settings-cfgpath {
+  color: #5c5c62;
+}
+
+.p5 .settings-diag {
+  border-radius: 0;
+  border: var(--p5-line);
+  border-left: 6px solid var(--p5-yellow);
+}
+
+.p5 .settings-diag.is-bad {
+  border-left-color: var(--p5-red);
+}
+
+/* 两栏部门：责任部门（可留空）压成灰的，整改部门（决定口径）用主色 */
+.p5 .field-accent,
+.p5 .field-muted {
+  border-radius: 0;
+}
+
+.p5 .field-accent {
+  background: #ffe9ea;
+  border-left: 6px solid var(--p5-red);
+}
+
+.p5 .field-muted {
+  background: #ececed;
+  border-left: 6px solid #9a9aa0;
+}
+
+.p5 .field-tag {
+  border-radius: 0;
+  font-weight: 700;
+}
+
+.p5 .field-tag-accent {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.p5 .field-tag-muted {
+  background: #d6d6da;
+  color: #4a4a4a;
+}
+
+.p5 .scheme-head {
+  border-bottom: var(--p5-line);
+}
+
+.p5 .scheme-pick-text {
+  font-weight: 700;
+}
+
+.p5 .scheme-card.is-active {
+  box-shadow: 6px 6px 0 var(--p5-red);
+  border-color: var(--p5-ink);
+}
+
+/* 提醒中心 */
+.p5 .rc-stat {
+  position: relative;
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+  overflow: hidden;
+}
+
+/* 贴纸感：四个数各歪一点点，是为了"手工贴上去"而不是真的乱 */
+.p5 .rc-overview .rc-stat:nth-child(odd) {
+  --p5-tilt: -1.1deg;
+}
+
+.p5 .rc-overview .rc-stat:nth-child(even) {
+  --p5-tilt: 0.9deg;
+}
+
+/* 用伪元素而非 clip-path：clip-path 会把硬投影一起裁掉 */
+.p5 .rc-stat::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--p5-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.p5 .rc-stat-value {
+  color: var(--p5-red);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.p5 .rc-stat-label {
+  color: var(--p5-ink);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.p5 .rc-stat.is-danger {
+  border-color: var(--p5-ink);
+  background: var(--p5-red);
+}
+
+.p5 .rc-stat.is-danger .rc-stat-value,
+.p5 .rc-stat.is-danger .rc-stat-label {
+  color: var(--p5-paper);
+}
+
+.p5 .rc-stat.is-danger::after {
+  background: var(--p5-ink);
+}
+
+/* 漏掉的提醒：整页最该被看到的，直接做成红底黑边的告示牌 */
+.p5 .rc-missed {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-red);
+  color: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .rc-missed-title {
+  color: var(--p5-paper);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.p5 .rc-missed-item {
+  background: rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--p5-yellow);
+  border-radius: 0;
+}
+
+.p5 .rc-missed-meta,
+.p5 .rc-missed .rc-dim,
+.p5 .rc-missed .hf-hint {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.p5 .rc-rule {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper);
+  box-shadow: 5px 5px 0 var(--p5-ink);
+  border-left-width: 12px;
+  border-left-color: var(--p5-red);
+}
+
+.p5 .rc-rule.is-off {
+  border-left-color: #b9b9be;
+  box-shadow: 5px 5px 0 #b9b9be;
+}
+
+.p5 .rc-card {
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--p5-ink);
+}
+
+.p5 .rc-adv {
+  border-radius: 0;
+  border: var(--p5-line);
+}
+
+.p5 .rc-adv.is-on {
+  background: var(--p5-yellow);
+  border-color: var(--p5-ink);
+}
+
+.p5 .rc-rule-conds {
+  border-top: 2px dashed var(--p5-ink);
+}
+
+.p5 .rc-row-missed td {
+  background: #ffe0e2 !important;
+}
+
+/* ---------------------------------------------------------------- 页内的"空"占位 */
+
+/* 各页里那种"还没有文件"的虚线框。原样式是浅灰虚线，放到这套里像没画完。
+   改成白底黑框 + 极淡的斜纹，读作"这里是空的"而不是"这里坏了" */
+.p5 .se-empty,
+.p5 .kh-empty,
+.p5 .hf-colpick-empty,
+.p5 .chips-empty {
+  border: var(--p5-line);
+  border-radius: 0;
+  background-color: var(--p5-paper);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(11, 11, 11, 0.045) 0 6px,
+    transparent 6px 12px
+  );
+  color: #4a4a4a;
+  opacity: 1;
+}
+
+.p5 .chips-empty {
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------- 跨模块的那一步 */
+
+/* 「进入统计表生成 / 进入重点隐患PPT」那一行。分隔线换成实心黑，
+   在 P5 里虚线是"临时/未完成"的意思，这两个按钮是正经动作 */
+.p5 .hf-next,
+.p5 .se-next {
+  border-top: var(--p5-line);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-4);
+}
+
+/* =========================================================================
+   动效
+   -------------------------------------------------------------------------
+   P5 的运动和它的静态视觉是一回事：**又快又冲**。
+   三条规矩：
+   1. 时长短（70~220ms）。慢了就没有那股劲，看着像普通的淡入。
+   2. 进场用会"冲过头再收住"的曲线（--p5-ease-slam），不是温吞的 ease。
+   3. **只动 transform 和 opacity**。动颜色/投影/尺寸都要重绘，
+      而这台办公电脑的显卡本来就不稳，重心放在合成器能处理的属性上。
+   ========================================================================= */
+
+/* ---------------------------------------------------------------- 进场：整页 */
+
+@keyframes p5-page-in {
+  from {
+    opacity: 0;
+    /* 从左边斜着冲进来，斜角比常态大，落定时收回到正常角度 */
+    transform: translateX(-28px) skewX(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.p5.page {
+  animation: p5-page-in var(--p5-slam) var(--p5-ease-slam) both;
+}
+
+/* ---------------------------------------------------------------- 进场：标题与斜纹带 */
+
+@keyframes p5-title-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) skewX(-18deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(var(--p5-skew)) scale(1);
+  }
+}
+
+.p5 .page-title {
+  animation: p5-title-in 260ms var(--p5-ease-slam) both;
+}
+
+/* 标题下面那条黑红斜纹带"划"出来——从左边一路拉开 */
+@keyframes p5-stripe-out {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.p5 .page-head::after {
+  transform-origin: left center;
+  animation: p5-stripe-out 300ms var(--p5-ease-hard) both;
+}
+
+/* ---------------------------------------------------------------- 进场：卡片与表格 */
+
+@keyframes p5-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.p5 .card,
+.p5 .se-card,
+.p5 .kh-card,
+.p5 .settings-intro,
+.p5 .scheme-card,
+.p5 .empty-state,
+.p5 .wizard-panel,
+.p5 .dtable,
+.p5 .se-preview,
+.p5 .hf-section,
+.p5 .rc-card,
+.p5 .rc-rule,
+.p5 .rc-missed {
+  animation: p5-rise-in 240ms var(--p5-ease-slam) both;
+}
+
+/* 概览那几个数字卡：一个一个蹦出来，不是一起出现。
+   用 nth-child 错开 45ms，看着像"被逐个贴上墙"。
+   注意终点要落回卡片**自己的倾斜角**（--p5-tilt），
+   写成 transform:none 会把歪贴纸那个效果抹掉 */
+@keyframes p5-sticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(0deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--p5-tilt, 0deg)) scale(1);
+  }
+}
+
+.p5 .rc-stat,
+.p5 .kh-stat {
+  transform: rotate(var(--p5-tilt, 0deg));
+  animation: p5-sticker-in 260ms var(--p5-ease-slam) both;
+}
+
+.p5 .rc-overview .rc-stat:nth-child(1),
+.p5 .kh-stat-row .kh-stat:nth-child(1) {
+  animation-delay: 0ms;
+}
+.p5 .rc-overview .rc-stat:nth-child(2),
+.p5 .kh-stat-row .kh-stat:nth-child(2) {
+  animation-delay: 45ms;
+}
+.p5 .rc-overview .rc-stat:nth-child(3),
+.p5 .kh-stat-row .kh-stat:nth-child(3) {
+  animation-delay: 90ms;
+}
+.p5 .rc-overview .rc-stat:nth-child(4),
+.p5 .kh-stat-row .kh-stat:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+/* ---------------------------------------------------------------- 状态切换：盖个章 */
+
+/* 选中/激活的元素"啪"地盖上去，带一点点回弹。
+   用在导航项、页签、向导步骤这些"当前在哪"的标记上 */
+@keyframes p5-stamp {
+  0% {
+    transform: skewX(var(--p5-skew)) scale(1.16);
+    opacity: 0.35;
+  }
+  100% {
+    transform: skewX(var(--p5-skew)) scale(1);
+    opacity: 1;
+  }
+}
+
+.p5 .sidenav-item.is-active {
+  animation: p5-stamp 180ms var(--p5-ease-slam) both;
+}
+
+.p5 .tab.is-active {
+  animation: p5-stamp 160ms var(--p5-ease-slam) both;
+}
+
+@keyframes p5-dot-stamp {
+  0% {
+    transform: skewX(var(--p5-skew)) scale(1.35);
+  }
+  100% {
+    transform: skewX(var(--p5-skew)) scale(1);
+  }
+}
+
+.p5 .wizard-step.is-active .wizard-dot {
+  animation: p5-dot-stamp 170ms var(--p5-ease-slam) both;
+}
+
+/* 向导里"做完了"的打勾也弹一下，让进度推进有反馈 */
+.p5 .wizard-step.is-done .wizard-dot {
+  animation: p5-dot-stamp 150ms var(--p5-ease-slam) both;
+}
+
+/* ---------------------------------------------------------------- 提示条 */
+
+/* 一闪而过的高亮，用来提示"刚发生了点什么"。
+   **只给没有底色的元素用**（比如 toast）：如果目标本身带背景色，
+   动画结束时会停在"透明"上，把原来的底色抹掉——那就成 bug 了 */
+@keyframes p5-flash {
+  from {
+    background-color: var(--p5-yellow);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.p5 .rc-toast {
+  padding: 1px 8px;
+  animation: p5-flash 800ms var(--p5-ease-hard);
+}
+
+/* ---------------------------------------------------------------- 打字机：无 */
+
+/* 表格行不做逐个进场。一页 50 行、每行都动一下，看着眼花，
+   而且这是天天要盯着看的工具，不是演示。整张表进来就够。 */
+
+/* ---------------------------------------------------------------- 降低动效偏好 */
+
+/* 系统里开了"减少动态效果"就全部关掉。
+   动效是锦上添花，前庭功能敏感的人看这套斜着冲进来的东西会难受 */
+@media (prefers-reduced-motion: reduce) {
+  .p5.page,
+  .p5 .page-title,
+  .p5 .page-head::after,
+  .p5 .card,
+  .p5 .se-card,
+  .p5 .kh-card,
+  .p5 .settings-intro,
+  .p5 .scheme-card,
+  .p5 .empty-state,
+  .p5 .wizard-panel,
+  .p5 .dtable,
+  .p5 .se-preview,
+  .p5 .hf-section,
+  .p5 .rc-card,
+  .p5 .rc-rule,
+  .p5 .rc-missed,
+  .p5 .rc-stat,
+  .p5 .kh-stat,
+  .p5 .sidenav-item.is-active,
+  .p5 .tab.is-active,
+  .p5 .wizard-step.is-active .wizard-dot,
+  .p5 .wizard-step.is-done .wizard-dot,
+  .p5 .rc-toast,
+  .p5 .se-ok,
+  .p5 .hf-ok,
+  .p5 .kh-ok {
+    animation: none !important;
+  }
+
+  .p5 .btn {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   语义色重映射
+   -------------------------------------------------------------------------
+   页面样式里大量引用旧的语义变量（--accent-soft、--success-soft、
+   --danger-text…）。逐个去改规则一定会漏——实测漏了十好几处，
+   表现就是屏幕上突然冒出一块浅蓝或浅绿，和这套风格对不上。
+
+   所以在 .p5 作用域里**把这些变量本身改写掉**：所有旧规则一次性跟着变，
+   不用再追着每一处改。新写的规则该用 --p5-* 还是用 --p5-*。
+   ========================================================================= */
+
+.p5 {
+  /* 主色 → 红；"柔和底"用黄——P5 里的高亮就是黄底黑字 */
+  --accent: var(--p5-red);
+  --accent-hover: var(--p5-red-deep);
+  --accent-active: var(--p5-ink);
+  --accent-soft: var(--p5-yellow);
+
+  /* 成功：P5 没有"绿"这个概念，正向提示一律用黄 */
+  --success: var(--p5-yellow);
+  --success-soft: var(--p5-yellow);
+  --success-text: var(--p5-ink);
+
+  /* 警告：也是黄底（和成功同色，靠图标/文字区分） */
+  --warn: var(--p5-red);
+  --warn-soft: var(--p5-yellow);
+  --warn-text: var(--p5-ink);
+
+  /* 危险：红底白字，和"已逾期"那种标签一致 */
+  --danger: var(--p5-red);
+  --danger-soft: var(--p5-red);
+  --danger-text: var(--p5-paper);
+
+  /* 中性灰：去掉原来那种偏蓝的冷灰 */
+  --neutral-soft: #ececed;
+  --neutral-text: #4a4a4a;
+
+  /* 表层：hover 用淡黄（P5 的菜单高亮），其余压成中性 */
+  --surface-sunken: #f0f0f2;
+  --surface-hover: #fff6d6;
+  --surface-active: #ffe9a8;
+
+  /* 描边一律深色。密度高的地方（表格行）用深灰而不是纯黑，免得一片死黑 */
+  --border: #3a3a40;
+  --border-strong: var(--p5-ink);
+
+  /* 文字 */
+  --text: var(--p5-ink);
+  --text-sub: #4a4a4a;
+  --text-faint: #6a6a70;
+  --text-inverse: var(--p5-paper);
+
+  /* 圆角全部压平：这套里直角是规矩 */
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-xl: 0;
+}
+
+/* "漏掉过提醒"的行要单独处理。
+   按 --danger-soft 走会变成整行红底黑字，读不了；涂满黄又和行悬停的淡黄撞色。
+   最后的做法是**底色不动、左边压一条红杠**——一眼能看到，正文也不受影响 */
+.p5 .rc-row-missed td {
+  background: var(--p5-paper) !important;
+  color: var(--p5-ink);
+}
+
+.p5 .rc-row-missed td:first-child {
+  box-shadow: inset 6px 0 0 var(--p5-red);
+}
+
+/* ---------------------------------------------------------------- 收尾：写死的浅色描边 */
+
+/* 有一批提示框的描边是**写死的十六进制色**（浅粉 #f5cdc9、浅绿 #cfe9d6、
+   浅橙 #f2e0c4 之类），不受上面那套变量重映射影响，只能逐个点名。
+
+   这里**只覆盖 border-color**，不动宽度和圆角——那些各自有更具体的规则
+   （比如"左侧 6px 红条"），改整个 border 会把它们冲掉 */
+.p5 .hf-error,
+.p5 .hf-ok,
+.p5 .hf-warn,
+.p5 .hf-note,
+.p5 .hf-hint-block,
+.p5 .se-error,
+.p5 .se-ok,
+.p5 .se-note,
+.p5 .kh-error,
+.p5 .kh-ok,
+.p5 .kh-note,
+.p5 .rc-toast,
+.p5 .rc-missed,
+.p5 .rc-missed-item,
+.p5 .settings-note,
+.p5 .settings-note-ok,
+.p5 .settings-diag {
+  border-color: var(--p5-ink);
+}
+
+/* 「另外导出统计表」那行用虚线分隔：它是附加动作，不是主交付 */
+.p5 .kh-actions-sub {
+  border-top: 2px dashed #9a9aa0;
+}

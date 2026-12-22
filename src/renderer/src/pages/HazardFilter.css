@@ -1,0 +1,419 @@
+.hf-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.hf-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  line-height: 1.7;
+}
+
+.hf-hint-block {
+  margin-top: var(--sp-3);
+}
+
+.hf-current {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.hf-current b {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------ 提示条 */
+
+.hf-error,
+.hf-ok,
+.hf-warn {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.hf-error {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border: 1px solid #f5cdc9;
+}
+
+.hf-ok {
+  background: var(--success-soft);
+  color: var(--success-text);
+  border: 1px solid #cfe9d6;
+  word-break: break-all;
+}
+
+.hf-warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  border: 1px solid #f2e0c4;
+  margin-top: var(--sp-3);
+}
+
+/* ------------------------------------------------------------ 第 1 步 */
+
+.hf-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.hf-file-name {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.hf-file-meta {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+
+/* ------------------------------------------------------------ 第 2 步 */
+
+.hf-sheets {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.hf-sheets th,
+.hf-sheets td {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.hf-sheets th {
+  background: var(--surface-sunken);
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.hf-sheets tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.hf-sheets tr.is-off td {
+  opacity: 0.45;
+}
+
+.hf-sheets input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.hf-sheet-name {
+  font-weight: 500;
+}
+
+.hf-header-row {
+  width: 80px;
+  height: 26px;
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.hf-cols {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+.hf-group-note {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------ 第 3 步 */
+
+.hf-section {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.hf-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.hf-section-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.hf-section-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.hf-rule-desc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.hf-note {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  line-height: 1.7;
+}
+
+.hf-rule-text {
+  font-size: var(--fs-sm);
+  color: var(--accent-active);
+  background: var(--accent-soft);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.hf-conds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.hf-combinator {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hf-combinator-select {
+  width: 180px;
+  height: 26px;
+  font-size: var(--fs-sm);
+}
+
+.hf-cond-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.hf-run {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.hf-result {
+  font-size: var(--fs-md);
+  color: var(--text-sub);
+}
+
+.hf-result b {
+  font-size: var(--fs-xl);
+  color: var(--accent-active);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ 显示列选择 */
+
+.hf-colpick {
+  position: relative;
+  margin-left: auto;
+}
+
+/* 铺满屏幕的透明层，点一下就把面板收起来 */
+.hf-colpick-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.hf-colpick-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 21;
+  width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hf-colpick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-sunken);
+}
+
+.hf-colpick-bar:first-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.hf-colpick-bar:last-child {
+  border-top: 1px solid var(--border);
+}
+
+.hf-colpick-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.hf-colpick-list {
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--sp-1);
+  display: flex;
+  flex-direction: column;
+}
+
+.hf-colpick-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.hf-colpick-item:hover {
+  background: var(--surface-hover);
+}
+
+.hf-colpick-item.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-active);
+}
+
+.hf-colpick-item input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.hf-colpick-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hf-colpick-empty {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------ 第 4 步 */
+
+.hf-tpl {
+  max-width: 520px;
+}
+
+.hf-preview {
+  font-size: var(--fs-md);
+  color: var(--text-sub);
+  padding: var(--sp-3);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.hf-preview b {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.hf-export-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------ 另存为记录 */
+
+.hf-save-name {
+  width: 220px;
+  height: 28px;
+  font-size: var(--fs-sm);
+}
+
+.hf-saved {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.hf-saved th,
+.hf-saved td {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.hf-saved th {
+  background: var(--surface-sunken);
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.hf-saved tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.hf-saved-name {
+  font-weight: 500;
+}
+
+.hf-saved-cond {
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+.hf-saved-del {
+  margin-left: var(--sp-2);
+}
+
+/* 进入下一个模块的那一行。和"导出"这个动作分开，加条分隔线，
+   否则两个按钮并排会分不清哪个是把活干完、哪个是换个页面 */
+.hf-next {
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px dashed var(--border-strong);
+}

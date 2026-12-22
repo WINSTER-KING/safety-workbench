@@ -1,0 +1,189 @@
+/**
+ * 「待办」首页的样式。
+ *
+ * 只用 p5-tokens.css 里那几个变量（红/黑/纸白/黄），不写新颜色。
+ * 类名一律带 th- 前缀，不蹭别的页面的类——那个页面改样式这边会跟着垮。
+ */
+
+.th-source {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
+.th-source-label,
+.th-dim {
+  color: var(--text-sub);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.th-actions {
+  margin-top: var(--sp-4);
+}
+
+.th-error {
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--p5-line);
+  border-left: 6px solid var(--p5-red);
+  background: var(--p5-paper);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ------------------------------------------------------------ 指标卡 */
+
+.th-kpi-row {
+  display: grid;
+  /* 六张卡，列数按断点跳到 6 / 3 / 2 —— 每一行都排满。
+     用 auto-fit 自动分列反而会出现"5 列 + 1 张孤零零"这种半截行，
+     因为卡的数量是固定的，而可用宽度是连续的 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+/* 窗口拉宽就多排几列：3 列（常见）→ 6 列（最大化/超宽屏） */
+@media (min-width: 1000px) {
+  .th-kpi-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1700px) {
+  .th-kpi-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* 和闭环系统PPT 的统计卡同一套做法：白纸黑边 + 硬投影 + 右上红三角 */
+.th-kpi {
+  position: relative;
+  border: 3px solid var(--p5-ink);
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  overflow: hidden;
+}
+
+.th-kpi::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: var(--p5-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.th-kpi-value {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--p5-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.th-kpi-label {
+  margin-top: 2px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.th-kpi-delta {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+/* 变好变坏用颜色说，但**灰的也保留**——没有对比时不该硬用红黄 */
+.th-kpi-delta.is-good {
+  color: #7a6000;
+}
+
+.th-kpi-delta.is-bad {
+  color: var(--p5-red);
+}
+
+/* ------------------------------------------------------------ 分档 / 漏斗的横条 */
+
+.th-card {
+  border: 3px solid var(--p5-ink);
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.th-card-title {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.th-levels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.th-levels li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.th-level-name {
+  color: var(--p5-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 条子的底槽始终画出来，哪怕计数是 0——空槽和"没有这一档"是两回事 */
+.th-bar {
+  height: 16px;
+  background: #ececed;
+  border: 2px solid var(--p5-ink);
+  overflow: hidden;
+}
+
+.th-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--p5-ink);
+}
+
+.th-bar-fill.is-bad {
+  background: var(--p5-red);
+}
+
+.th-level-count {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 超期的整行标黄：一屏几十行，扫的时候要一眼看到哪几条压不住了 */
+.page.p5 .th-row-overdue td {
+  background: #fff6d6;
+}
+
+.page.p5 .th-row-overdue td:first-child {
+  box-shadow: inset 6px 0 0 var(--p5-red);
+}

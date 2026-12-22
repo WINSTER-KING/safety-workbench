@@ -1,0 +1,78 @@
+.sidenav {
+  width: var(--sidenav-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--chrome);
+  border-right: 1px solid var(--border);
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+}
+
+.sidenav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidenav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 38px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--text-sub);
+  font-size: var(--fs-md);
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.sidenav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* 选中态：实心主色底。这是导航里唯一的高饱和色块，
+   所以"当前在哪一页"一眼可见。 */
+.sidenav-item.is-active {
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+
+.sidenav-item.is-active:hover {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.sidenav-icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sidenav-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sidenav-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidenav-foot {
+  padding: var(--sp-2) var(--sp-3) 0;
+  border-top: 1px solid var(--border);
+  margin-top: var(--sp-2);
+}
+
+.sidenav-version {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}

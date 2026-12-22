@@ -1,0 +1,60 @@
+.titlebar {
+  display: flex;
+  align-items: stretch;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
+  /* 整个标题栏可拖动窗口 */
+  -webkit-app-region: drag;
+}
+
+.titlebar-drag {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding-left: var(--sp-4);
+}
+
+.titlebar-app {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-sub);
+  letter-spacing: 0.2px;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: stretch;
+  /* 按钮区域必须退出拖动区，否则点不到 */
+  -webkit-app-region: no-drag;
+}
+
+.win-btn {
+  width: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sub);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.win-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.win-btn:active {
+  background: var(--surface-active);
+}
+
+/* 关闭键沿用 Windows 惯例：悬停变红底白叉。它是整栏唯一的高饱和色，
+   所以不会误点。 */
+.win-btn-close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+.win-btn-close:active {
+  background: #c50f1f;
+  color: #fff;
+}

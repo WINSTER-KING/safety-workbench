@@ -1,0 +1,253 @@
+/**
+ * 提醒日历的样式。
+ *
+ * 只用 p5-tokens.css 里那几个变量（红/黑/纸白/黄），不写新颜色——
+ * 日历是最容易"多加一种颜色"的地方，一多就不像这套了。
+ * 格子线用细黑线，像印刷的台历。
+ */
+
+.rc-cal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.rc-cal-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.rc-cal-title {
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: var(--fs-lg);
+  padding: 0 var(--sp-3);
+  min-width: 130px;
+  text-align: center;
+}
+
+.rc-cal-legend {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--text-sub);
+}
+
+.rc-cal-dot {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border: 2px solid var(--p5-ink);
+  margin-left: var(--sp-2);
+}
+
+.rc-cal-dot.is-over {
+  background: var(--p5-red);
+}
+
+.rc-cal-dot.is-due {
+  background: var(--p5-paper);
+}
+
+/* ------------------------------------------------------------ 月历主体 */
+
+.rc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  border: 3px solid var(--p5-ink);
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+  /* 网格项默认 min-width:auto，内容会把轨道撑破——表头那格就比下面的日期格宽出一截。
+     下面给了 min-width:0，这里再裁一道，双保险 */
+  overflow: hidden;
+}
+
+.rc-cal-wd {
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  letter-spacing: 1px;
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+  border-right: 1px solid #4a4a50;
+}
+
+.rc-cal-wd:last-child {
+  border-right: none;
+}
+
+.rc-cal-day {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 62px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 5px 6px;
+  border-top: 1px solid #c9c9cf;
+  border-right: 1px solid #c9c9cf;
+  background: var(--p5-paper);
+  cursor: pointer;
+  text-align: left;
+  /* 格子很密，不加过渡——鼠标扫过去一片渐变反而糊 */
+}
+
+.rc-cal-day:nth-child(7n) {
+  border-right: none;
+}
+
+.rc-cal-day:hover {
+  background: var(--surface-hover);
+}
+
+/* 不是本月的日子压淡，但仍然可点（方便看跨月的头尾） */
+.rc-cal-day.is-out {
+  background: #f2f2f4;
+}
+
+.rc-cal-day.is-out .rc-cal-num {
+  color: #a8a8ae;
+}
+
+.rc-cal-num {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--p5-ink);
+}
+
+/* 今天：黄底。这是整套里"当前"的唯一标记色 */
+.rc-cal-day.is-today {
+  background: var(--p5-yellow);
+}
+
+.rc-cal-day.is-today .rc-cal-num {
+  font-weight: 900;
+}
+
+/* 选中的那天：加一圈黑边，压在黄底上也看得见 */
+.rc-cal-day.is-picked {
+  box-shadow: inset 0 0 0 3px var(--p5-ink);
+}
+
+/* 当天有几条：右下角一个小黑块 */
+.rc-cal-count {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p5-ink);
+  color: var(--p5-paper);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 有已逾期的日子：右上角一个红三角，扫一眼就能定位 */
+.rc-cal-day.has-overdue::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--p5-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* ------------------------------------------------------------ 选中那天的清单 */
+
+.rc-cal-detail {
+  border: 3px solid var(--p5-ink);
+  background: var(--p5-paper);
+  box-shadow: 6px 6px 0 var(--p5-ink);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.rc-cal-detail-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  border-bottom: var(--p5-line);
+  padding-bottom: var(--sp-2);
+}
+
+.rc-cal-detail-day {
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: var(--fs-lg);
+}
+
+.rc-cal-detail-sum {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.rc-cal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.rc-cal-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: 3px 6px;
+  border-left: 4px solid var(--p5-ink);
+  background: var(--surface-sunken);
+}
+
+.rc-cal-list li.is-over {
+  border-left-color: var(--p5-red);
+}
+
+.rc-cal-tag {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 1px 6px;
+  background: var(--p5-paper);
+  border: 2px solid var(--p5-ink);
+  white-space: nowrap;
+}
+
+.rc-cal-tag.is-over {
+  background: var(--p5-red);
+  color: var(--p5-paper);
+}
+
+.rc-cal-tag.is-done {
+  background: #ececed;
+  color: #6a6a70;
+  border-color: #9a9aa0;
+}
+
+.rc-cal-item-title {
+  font-size: var(--fs-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

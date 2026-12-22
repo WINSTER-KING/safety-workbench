@@ -1,0 +1,24 @@
+# 依赖与构建产物——能一条命令重新生成的，都不进仓库
+node_modules/
+out/
+release/
+dist/
+
+# 临时文件：自检脚本的产物、截图、中间 bundle 都丢这儿
+tmp/
+*.log
+
+# TypeScript 增量编译信息。内容随环境变，提交上去每次都产生无谓的差异
+*.tsbuildinfo
+
+# Python：PyInstaller 的工作目录和产物（dist/ 上面已经盖到了）。
+# pptgen.py / build.py / pptgen.spec 是源码，要留
+python/**/build/
+__pycache__/
+*.pyc
+
+.DS_Store
+Thumbs.db
+
+# 本机安装目录（偶尔会装在项目目录里）
+safety-workbench/

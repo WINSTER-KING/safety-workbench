@@ -1,0 +1,480 @@
+/* ---------------------------------------------------------------- 基础重置 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  color: var(--text);
+  background: var(--content);
+  /* 桌面应用：整页不滚动，滚动交给内容区 */
+  overflow: hidden;
+  /* 无边框窗口自绘界面，禁掉文本选中拖拽等浏览器默认行为 */
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+/* 只有明确标记的地方才允许选中文字（比如表格内容、说明段落） */
+.selectable,
+input,
+textarea {
+  user-select: text;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------- 应用骨架 */
+
+.app-shell {
+  display: grid;
+  grid-template-rows: var(--titlebar-h) 1fr;
+  /* 必须显式约束列宽。grid 的列默认按内容撑开，页面里的宽内容
+     （比如一个 26 列的表格）会把整列顶宽到超过窗口，
+     超出部分被裁掉——表现就是右边的按钮"消失"了。
+     minmax(0, 1fr) 让这一列老老实实等于容器宽度。 */
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-body {
+  display: flex;
+  min-height: 0;
+  background: var(--content);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--content);
+}
+
+/* 内容滚动区。每个页面自己的滚动容器。 */
+.app-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app-scroll::-webkit-scrollbar,
+.scroll-thin::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb,
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #c9c9d0;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb:hover,
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: #adadb6;
+  background-clip: content-box;
+}
+
+.app-scroll::-webkit-scrollbar-track,
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------- 页面结构 */
+
+.page {
+  padding: var(--sp-6) var(--sp-8) var(--sp-8);
+  /* 这里**不能设 max-width**：无边框窗口用户会最大化、也会自己拖大小，
+     一旦卡一个固定宽度，窗口变大时右边就空出一大片，看着像没铺满。
+     内容该占满可用宽度，表格和分栏本来也越宽越好用。
+     min-width:0 是防内部宽内容把页面撑宽、把右侧按钮挤出可视区。 */
+  min-width: 0;
+}
+
+.page-head {
+  margin-bottom: var(--sp-5);
+}
+
+.page-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.page-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.page-desc {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  line-height: 1.7;
+}
+
+/* 空态：模块尚未接入时占位，避免出现"白板"让用户以为坏了 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-8) var(--sp-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.empty-state .empty-title {
+  font-size: var(--fs-lg);
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.empty-state .empty-hint {
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+/* 占位页里列出计划实现的能力 */
+.planned-list {
+  margin-top: var(--sp-2);
+  text-align: left;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.planned-list li {
+  position: relative;
+  padding-left: var(--sp-4);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--text-sub);
+}
+
+.planned-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------- 致命错误 */
+
+/* 界面挂了时的兜底页。宁可难看，也要让用户能看到到底出了什么事、
+   并且能把内容复制出来发给我。 */
+.fatal {
+  padding: var(--sp-8);
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.fatal-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.fatal-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+  line-height: 1.8;
+}
+
+.fatal-detail {
+  margin: 0;
+  padding: var(--sp-3);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font-num);
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.fatal-actions {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.card-body {
+  padding: var(--sp-4);
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 32px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-md);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 次要按钮：描边 */
+.btn-default {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.btn-default:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.btn-default:active:not(:disabled) {
+  background: var(--surface-active);
+}
+
+/* 主按钮：实心主色 */
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--accent-active);
+}
+
+/* 危险按钮：用于清空、删除等不可逆操作 */
+.btn-danger {
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #e0342a;
+}
+
+.btn-ghost {
+  color: var(--accent);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.btn-sm {
+  height: 26px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+/* ---------------------------------------------------------------- 表单控件 */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.field-label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.field-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+.input,
+.select {
+  height: 32px;
+  padding: 0 var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+textarea.input {
+  height: auto;
+  padding: var(--sp-2) var(--sp-3);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.input:disabled,
+.select:disabled {
+  background: var(--surface-sunken);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  /* 自绘下拉箭头，不依赖系统控件外观 */
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-sub) 50%),
+    linear-gradient(135deg, var(--text-sub) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 14px, calc(100% - 10px) 14px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: var(--sp-6);
+}
+
+/* ---------------------------------------------------------------- 徽标 */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tag-accent {
+  background: var(--accent-soft);
+  color: var(--accent-active);
+}
+
+.tag-neutral {
+  background: var(--neutral-soft);
+  color: var(--neutral-text);
+}
+
+.tag-success {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.tag-warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+.tag-danger {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}

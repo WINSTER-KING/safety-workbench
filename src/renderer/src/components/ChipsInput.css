@@ -1,0 +1,72 @@
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: 26px;
+  align-items: center;
+}
+
+.chips-empty {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: 26px;
+  padding: 0 var(--sp-1) 0 var(--sp-3);
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-active);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+/* 中性灰的那一组：可留空、平时用不到的部门。
+   和主色那组并排时，一眼就能看出哪个在起作用——
+   两组长得一样的话，用户根本分不清哪个决定筛选口径。 */
+.chips.is-muted .chip {
+  background: var(--neutral-soft);
+  color: var(--neutral-text);
+}
+
+.chips.is-muted .chip-remove {
+  color: var(--neutral-text);
+}
+
+.chip-remove {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--accent-active);
+  opacity: 0.6;
+}
+
+.chip-remove:hover {
+  background: rgba(0, 0, 0, 0.08);
+  opacity: 1;
+}
+
+.chips-add {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: 420px;
+}
+
+.chips-add .input {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,15 @@
+# 行尾与二进制处理。
+#
+# 默认按文本处理、仓库里存 LF、检出时按平台还原——正常文件这样最省事。
+* text=auto
+
+# 「启动.bat」是 **GBK 编码 + CRLF**，两个都动不得：
+# 存成 UTF-8 会把中文命令打成乱码，行尾变成 LF 在某些 cmd 下会断行。
+# 标成 -text 当二进制处理，git 就一个字节都不会改它。
+启动.bat -text
+
+# 这些本来就是二进制，别让 git 去猜
+*.ico binary
+*.pptx binary
+*.png binary
+*.xlsx binary

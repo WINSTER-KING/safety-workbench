@@ -1,0 +1,48 @@
+appId: com.safety.workbench
+productName: 个人安全工作台
+copyright: 个人安全工作台
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/**/*
+  - package.json
+
+extraResources:
+  - from: resources
+    to: .
+    filter:
+      - '**/*'
+  # PPT 生成程序（PyInstaller onedir 的产物）单独带过去。
+  # 主进程的 sidecarPath() 在打包后按 resources/pptgen/pptgen.exe 找，
+  # 漏了这条的话模块三一生成就报"找不到 PPT 生成程序"。
+  - from: python/pptgen/dist/pptgen
+    to: pptgen
+    filter:
+      - '**/*'
+
+asar: true
+compression: normal
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: ${productName}-${version}-安装包.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 个人安全工作台
+  language: '2052'
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  deleteAppDataOnUninstall: false

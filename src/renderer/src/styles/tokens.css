@@ -1,0 +1,93 @@
+/**
+ * 设计令牌。所有颜色、间距、字号只从这里取，不要在组件里写死。
+ * 配色为中性浅色（暖色大面积铺开会显脏，这里刻意用微冷的中性灰）。
+ */
+
+:root {
+  /* ---- 背景层级 ---- */
+  --chrome: #f2f2f5; /* 标题栏 + 左侧导航，两者共用一层 */
+  --content: #ffffff; /* 主内容区 */
+  --surface: #ffffff; /* 卡片 */
+  --surface-sunken: #f7f7f9; /* 表头、只读区块 */
+  --surface-hover: #ebebef;
+  --surface-active: #e4e4ea;
+
+  /* ---- 描边 ---- */
+  --border: #e3e3e8;
+  --border-strong: #d2d2d9;
+
+  /* ---- 文字 ---- */
+  --text: #1d1d1f;
+  --text-sub: #5a5a60;
+  --text-faint: #86868b;
+  --text-inverse: #ffffff;
+
+  /* ---- 主色 ---- */
+  --accent: #007aff;
+  --accent-hover: #2b91ff;
+  --accent-active: #0062cc;
+  --accent-soft: #e6f0ff;
+
+  /* ---- 语义色。注意：浅底上做文字用时一律用 *_text 深色版，
+         直接用主色当文字对比度不够，会糊。 ---- */
+  --success: #34c759;
+  --success-soft: #e8f8ec;
+  --success-text: #1f7a37;
+
+  --warn: #ff9500;
+  --warn-soft: #fff4e5;
+  --warn-text: #a35b00;
+
+  --danger: #ff3b30;
+  --danger-soft: #ffecea;
+  --danger-text: #b3261e;
+
+  --neutral-soft: #eeeef2;
+  --neutral-text: #5a5a60;
+
+  /* ---- 圆角 ---- */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+
+  /* ---- 间距 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* ---- 字号 ---- */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+
+  /* ---- 布局尺寸 ---- */
+  --titlebar-h: 40px;
+  --sidenav-w: 208px;
+
+  /* ---- 投影（克制使用，只给浮层） ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.09);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.14);
+
+  /* ---- 动效 ---- */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+}
+
+/* 字体：只使用系统已装字体，不引任何在线字体。
+   优先微软雅黑（中文 Windows 通用），退回系统 UI 字体。 */
+:root {
+  --font-ui: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Hiragino Sans GB', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* 数字与编号用等宽，避免表格里序号/日期对不齐 */
+  --font-num: 'Cascadia Mono', 'Consolas', 'SF Mono', 'Menlo', monospace;
+}

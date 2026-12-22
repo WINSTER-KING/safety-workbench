@@ -1,0 +1,317 @@
+/* ---------------------------------------------------------------- 标签页 */
+
+.tabs {
+  display: flex;
+  gap: var(--sp-1);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-5);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--text-sub);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.tab:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.tab.is-active {
+  color: var(--accent-active);
+  border-bottom-color: var(--accent);
+}
+
+.tab-label {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.tab-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.tab.is-active .tab-hint {
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+/* ---------------------------------------------------------------- 面板通用 */
+
+/* 程序实际在读的配置文件路径。看着不起眼，但"配置改了没生效"这类问题
+   全靠它来判断程序读的是不是同一个文件。 */
+.settings-cfgpath {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  margin: calc(var(--sp-2) * -1) 0 var(--sp-4);
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+/* 内存里实际载入的条数。和文件里的内容对不上时，说明窗口是旧的。 */
+.settings-cfgcount {
+  margin-left: var(--sp-3);
+  color: var(--accent-active);
+  word-break: keep-all;
+}
+
+/* 诊断报告生成完的提示。要同时说清"东西在哪"和"里面没有敏感内容"，
+   用户才敢把它发出去。 */
+.settings-diag {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--success-soft);
+  color: var(--success-text);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.settings-diag.is-bad {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.settings-diag b {
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-diag-hint {
+  flex-basis: 100%;
+  font-size: var(--fs-xs);
+  opacity: 0.85;
+}
+
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.settings-intro {
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+  color: var(--text-sub);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.settings-intro strong {
+  color: var(--text);
+}
+
+.settings-note {
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  border: 1px solid #f2e0c4;
+}
+
+.settings-note-ok {
+  background: var(--success-soft);
+  color: var(--success-text);
+  border-color: #cfe9d6;
+}
+
+.settings-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.settings-toolbar-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+
+/* ---------------------------------------------------------------- 范围方案 */
+
+.scheme-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.scheme-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* 启用中的方案给一条主色左边框，扫一眼就知道当前用的是哪套 */
+.scheme-card.is-active {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.scheme-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--border);
+}
+
+.scheme-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+  user-select: none;
+}
+
+.scheme-card.is-active .scheme-pick-text {
+  color: var(--accent-active);
+  font-weight: 600;
+}
+
+.scheme-pick input[type='radio'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+
+.scheme-name {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.scheme-del {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.scheme-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+}
+
+/* 「我负责的范围」里两栏并排，长得一样就分不出主次。
+   整改部门是真正决定筛选/统计口径的那个，给它主色；责任部门多数时候空着，
+   压成中性灰。 */
+.scheme-body.is-single {
+  grid-template-columns: 1fr;
+}
+
+.field-accent,
+.field-muted {
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  border-left: 3px solid transparent;
+}
+
+.field-accent {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+
+.field-muted {
+  background: var(--surface-sunken);
+  border-left-color: var(--border-strong);
+}
+
+.field-tag {
+  margin-left: var(--sp-2);
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.field-tag-accent {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.field-tag-muted {
+  background: var(--neutral-soft);
+  color: var(--text-faint);
+}
+
+@media (max-width: 1080px) {
+  .scheme-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- 键值表 */
+
+.card-body-flush {
+  padding: 0;
+}
+
+.kv-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kv-table th,
+.kv-table td {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.kv-table th {
+  background: var(--surface-sunken);
+  color: var(--text-sub);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kv-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kv-table tbody tr:hover td {
+  background: var(--surface-sunken);
+}
+
+.kv-select,
+.kv-input {
+  width: 100%;
+}
+
+.kv-hint {
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+.role-label {
+  font-weight: 500;
+}
+
+.role-required {
+  margin-left: var(--sp-2);
+}

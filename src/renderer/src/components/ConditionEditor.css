@@ -1,0 +1,174 @@
+.cond {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: var(--sp-2) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.cond-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.cond-col {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.cond-kind {
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.cond-value {
+  flex: 1;
+  min-width: 140px;
+}
+
+.cond-num {
+  display: flex;
+  gap: var(--sp-2);
+  flex: 1;
+  min-width: 180px;
+}
+
+.cond-op {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.cond-remove {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cond-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.cond-hint-line {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+/* 范围名单为空时的警告：不能只是"筛出来 0 条"，得说清楚为什么 */
+.cond-warn {
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+/* ------------------------------------------------------------ 日期范围 */
+
+.cond-dates {
+  display: flex;
+  gap: var(--sp-3);
+  flex: 1;
+  min-width: 300px;
+}
+
+.cond-date {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.cond-date-label {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+  flex-shrink: 0;
+}
+
+.cond-date-input {
+  flex: 1;
+  min-width: 90px;
+}
+
+.cond-date-token {
+  width: 120px;
+  flex-shrink: 0;
+  font-size: var(--fs-sm);
+}
+
+/* ------------------------------------------------------------ 值多选 */
+
+.cond-picked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+  border-top: 1px dashed var(--border);
+  padding-top: var(--sp-2);
+}
+
+.cond-picked-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.cond-picked-search {
+  width: 200px;
+  height: 26px;
+  font-size: var(--fs-sm);
+}
+
+.cond-picked-list {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  padding: var(--sp-1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.cond-picked-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  /* 长值（比如整句问题描述）要能换行显示，不能撑破容器 */
+  max-width: 100%;
+}
+
+.cond-picked-item:hover {
+  background: var(--surface-hover);
+}
+
+.cond-picked-item.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-active);
+}
+
+.cond-picked-item input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.cond-picked-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}

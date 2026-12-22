@@ -1,0 +1,174 @@
+.dtable {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* 关键：不加这个，里面的宽表格会把整个页面顶宽，
+     连带把向导底部的「下一步 / 导出」按钮一起挤出屏幕 */
+  min-width: 0;
+}
+
+/* 横向、纵向都在这个容器里滚，表头靠 sticky 固定 */
+.dtable-scroll {
+  overflow: auto;
+  max-height: 560px;
+  min-width: 0;
+}
+
+.dtable-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  /* max-content：表格按各列指定宽度自然铺开，宽出来的部分在这个容器里滚，
+     而不是把父容器撑开。min-width:100% 保证列少时仍然占满。 */
+  width: max-content;
+  min-width: 100%;
+  table-layout: fixed;
+}
+
+.dtable-table th,
+.dtable-table td {
+  padding: 7px var(--sp-3);
+  text-align: left;
+  font-size: var(--fs-sm);
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.dtable-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-sunken);
+  font-weight: 600;
+  color: var(--text-sub);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.dtable-th {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.dtable-th-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dtable-table th.is-sortable {
+  cursor: pointer;
+}
+
+.dtable-table th.is-sortable:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.dtable-table th.is-sorted {
+  color: var(--accent-active);
+}
+
+.dtable-sort-icon {
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* 数据行：单行截断，完整内容靠 title 提示。表格密集时不做自动换行，
+   否则行高参差反而更难扫读。 */
+.dtable-table td {
+  color: var(--text);
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dtable-table tbody tr:hover td {
+  background: var(--surface-sunken);
+}
+
+.dtable-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dtable-empty {
+  text-align: center !important;
+  color: var(--text-faint) !important;
+  padding: var(--sp-8) 0 !important;
+}
+
+.ta-left {
+  text-align: left;
+}
+
+.ta-center {
+  text-align: center;
+}
+
+.ta-right {
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- 页脚 */
+
+.dtable-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+
+.dtable-count {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.dtable-count b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dtable-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.dtable-pagesize {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.dtable-pagesize .select {
+  height: 26px;
+  padding: 0 var(--sp-5) 0 var(--sp-2);
+  font-size: var(--fs-sm);
+  background-position: calc(100% - 12px) 11px, calc(100% - 7px) 11px;
+}
+
+.dtable-page-input .input {
+  width: 56px;
+  height: 26px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  padding: 0 var(--sp-1);
+}
+
+/* 数字输入框的上下箭头在高频翻页时容易误触，去掉 */
+.dtable-page-input .input::-webkit-outer-spin-button,
+.dtable-page-input .input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}

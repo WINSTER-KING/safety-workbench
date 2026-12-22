@@ -1,0 +1,335 @@
+.kh-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.kh-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  line-height: 1.7;
+}
+
+.kh-count {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.kh-count b {
+  color: var(--accent-active);
+  font-variant-numeric: tabular-nums;
+}
+
+.kh-error,
+.kh-ok {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+
+.kh-error {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border: 1px solid #f5cdc9;
+}
+
+.kh-ok {
+  color: var(--success-text);
+}
+
+/* 报错内容里往往有路径和多行说明，不能压缩成一行 */
+.kh-error-block {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.kh-warn {
+  color: var(--warn-text);
+}
+
+/* ------------------------------------------------------------ 卡片 */
+
+.kh-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.kh-card-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.kh-card-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--text-sub);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.kh-tag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--neutral-soft);
+  color: var(--neutral-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.kh-tag-accent {
+  background: var(--accent-soft);
+  color: var(--accent-active);
+}
+
+.kh-tag-bad {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+/* 路径可能很长，单独一行、可选中复制 */
+.kh-file {
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+/* 需要用户注意的说明（剔除了多少、没关联上多少） */
+.kh-note {
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+.kh-note b {
+  font-variant-numeric: tabular-nums;
+}
+
+.kh-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+/* 需要用户做点什么才能继续的提示（比如文件正被 PowerPoint 占着）。
+   和普通报错区分开：这个底部直接跟着处置按钮。 */
+.kh-ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--warn-soft);
+  border: 1px solid #f0d9a8;
+}
+
+.kh-ask-text {
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--warn-text);
+}
+
+.kh-empty {
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--text-faint);
+  padding: var(--sp-3) 0;
+}
+
+/* ------------------------------------------------------------ 第 2 步的四个数 */
+
+.kh-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.kh-stat {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kh-stat-num {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-active);
+  font-variant-numeric: tabular-nums;
+}
+
+.kh-stat-num.is-warn {
+  color: var(--warn-text);
+}
+
+.kh-stat-label {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------ 剔除明细 */
+
+.kh-dept-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kh-dept-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  font-size: var(--fs-sm);
+}
+
+.kh-dept-name {
+  min-width: 0;
+  word-break: break-all;
+}
+
+.kh-dept-count {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ 第 4 步的模板表 */
+
+.kh-slide-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.kh-slide-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-sub);
+  padding: var(--sp-2) var(--sp-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.kh-slide-table td {
+  padding: var(--sp-2) var(--sp-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.kh-center {
+  text-align: center;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.kh-title-input {
+  width: 100%;
+}
+
+.kh-report {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  color: var(--text-sub);
+}
+
+.kh-report li {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  line-height: 1.7;
+}
+
+/* 预览表里的匹配状态：这一列窄，别让文字挤断 */
+.kh-ok,
+.kh-warn {
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+}
+
+/* 第 2、3 页的分组预览并排放。窄屏堆成一列，不然两张表都挤得没法看 */
+.kh-statrow {
+  display: grid;
+  /* 宽屏并排、窄屏自动折成一列，不用手写断点 */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--sp-3);
+}
+
+/* 「另外导出统计表」那一行。和上面的「生成 PPT」拉开一点，
+   免得两个导出按钮挨着、分不清哪个是主交付 */
+.kh-actions-sub {
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--border-strong);
+}
+
+/* ------------------------------------------------------------ 第 1 页（HSE 监督助手） */
+
+.kh-sp-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.kh-sp-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.kh-sp-field span:first-child {
+  width: 180px;
+  color: var(--text-sub);
+}
+
+.kh-sp-field .input {
+  width: 160px;
+  height: 30px;
+}
+
+.kh-sp-preview p {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+}
+
+.kh-sp-preview p:last-child {
+  margin-bottom: 0;
+}
